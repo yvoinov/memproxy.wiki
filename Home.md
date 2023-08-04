@@ -1,1 +1,1 @@
-Welcome to the memproxy wiki!
+* [Notes](https://github.com/yvoinov/memproxy/wiki/Notes)
