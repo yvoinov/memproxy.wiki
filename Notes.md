@@ -14,11 +14,11 @@ It may also be necessary to create symlinks in system/trusted library directorie
 ```
 export LD_PRELOAD=libmemproxy.so
 ```
-Note: Both builds will share a common configuration file.
+Both builds will share a common configuration file.
 
 **Important note**: memproxy can not work on Linux kernels lower than 6.x due to global ABI cxa_guard_acquire call deadlock on calloc() calls.
 
-Note: memproxy plus allocator with new/delete overloads enabled can have undefined behaviour. For better results use allocator only with C API enabled.
+**Note**: memproxy plus allocator with new/delete overloads enabled can have undefined behaviour. For better results use allocator only with C API enabled.
 ***
 To use with jemalloc, redefine these macros in memproxy.h as shown below and recompile. To work with other allocators, use a similar approach.
 ```
