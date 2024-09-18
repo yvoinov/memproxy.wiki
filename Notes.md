@@ -16,8 +16,6 @@ export LD_PRELOAD=libmemproxy.so
 ```
 Both builds will share a common configuration file.
 
-**Note**: memproxy plus allocator with new/delete overloads enabled may cause undefined behavior. For better results it is recommended use allocator only with C API enabled.
-
 **Note**: On most systems, libc.so is either a symbolic or hard link to the latest version. On OpenBSD, there are no links and you may need to edit the library name. Keep in mind that when upgrading OpenBSD, previous versions of libc may be preserved and you should check and select the latest version when building.
 ***
 To use with jemalloc, redefine these macros in memproxy.h as shown below and recompile. To work with other allocators, use a similar approach.
