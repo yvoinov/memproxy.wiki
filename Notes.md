@@ -16,9 +16,7 @@ export LD_PRELOAD=libmemproxy.so
 ```
 Both builds will share a common configuration file.
 
-**Important note**: memproxy can not work on Linux kernels lower than 6.x due to global ABI cxa_guard_acquire call deadlock on calloc() calls.
-
-**Note**: memproxy plus allocator with new/delete overloads enabled can have undefined behaviour. For better results use allocator only with C API enabled.
+**Note**: memproxy plus allocator with new/delete overloads enabled may cause undefined behavior. For better results it is recommended use allocator only with C API enabled.
 
 **Note**: On most systems, libc.so is either a symbolic or hard link to the latest version. On OpenBSD, there are no links and you may need to edit the library name. Keep in mind that when upgrading OpenBSD, previous versions of libc may be preserved and you should check and select the latest version when building.
 ***
