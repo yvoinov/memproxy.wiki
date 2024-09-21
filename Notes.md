@@ -19,6 +19,12 @@ Both builds will share a common configuration file.
 **Note**:  In case of configuration errors, a fallback to the default libc occurs. No error messages are displayed. Except for relatively rare incompatibilities, segfaults do not occur.
 
 **Note**: On most systems, libc.so is either a symbolic or hard link to the latest version. On OpenBSD, there are no links and you may need to edit the library name. Keep in mind that when upgrading OpenBSD, previous versions of libc may be preserved and you should check and select the latest version when building.
+
+**Note**: On some OS (e.g. Solaris) you can specify a symbolic link (i.e. /usr/lib/amd64/libc.so) when preloading libc. However, this method does not work on Linux and results in an error like:
+```sh
+ERROR: ld.so: object '/usr/lib/libc.so' from /etc/ld.so.preload cannot be preloaded (invalid ELF header): ignored.
+```
+In this case, you need to specify the file name instead of the link name (/usr/lib/libc.so.6).
 ***
 To use with jemalloc, redefine these macros in memproxy.h as shown below and recompile. To work with other allocators, use a similar approach.
 ```
